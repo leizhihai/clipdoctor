@@ -1,0 +1,56 @@
+{
+  "name": "clipdoctor",
+  "version": "0.1.0",
+  "description": "批量体检视频素材并一键适配抖音/小红书/B站规格：分辨率/帧率/时长/方向/音频，ffprobe 探测 + ffmpeg 转换",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "tsc",
+    "pretest": "npm run build",
+    "test": "node --test test/doctor.test.mjs",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "keywords": [
+    "video",
+    "ffmpeg",
+    "ffprobe",
+    "douyin",
+    "xiahongshu",
+    "素材",
+    "视频规格"
+  ],
+  "author": "leizhihai",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "clipdoctor": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leizhihai/clipdoctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leizhihai/clipdoctor/issues"
+  },
+  "homepage": "https://github.com/leizhihai/clipdoctor#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}
