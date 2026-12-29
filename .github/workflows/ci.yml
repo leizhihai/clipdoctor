@@ -37,7 +37,7 @@ jobs:
           if node dist/cli.js test.mp4 -p douyin > out.txt; then
             echo "::error::横屏视频应被抖音规格判不通过"; exit 1
           fi
-          grep -q "aspect" out.txt
+          grep -q "长宽比" out.txt
       - name: 一键适配后复检应通过（exit 0）
         run: node dist/cli.js test.mp4 -p douyin --fix -o fixed.mp4
       - name: 验证输出规格 1080x1920 30fps
